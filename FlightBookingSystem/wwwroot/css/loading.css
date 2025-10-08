@@ -1,0 +1,131 @@
+﻿/* Основни стилове */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    animation: fadeIn 1s ease-in-out;
+    transition: opacity 1s ease-out; /* Transition for fade-out */
+}
+
+
+.container {
+    text-align: center;
+    background-color: #fff;
+    border-radius: 10px; 
+    padding: 30px; 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); 
+    width: 70%; 
+    max-width: 450px; /* По-малка максимална ширина */
+    transform: scale(0.9);
+    animation: scaleIn 1s ease-out forwards;
+}
+
+/* Анимация за вход на контейнера */
+@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Лого */
+.logo img {
+    max-width: 200px; /* Намален размер на логото */
+    margin-bottom: 20px; /* Намалено отстояние от логото до заглавието */
+    animation: fadeInLogo 1s ease-in-out;
+}
+
+@keyframes fadeInLogo {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заглавие */
+.heading {
+    font-size: 2rem; /* Намален размер на заглавието */
+    margin-bottom: 20px; /* Намалено отстояние */
+    color: #333;
+    font-weight: bold;
+    animation: fadeInText 1.5s ease-out;
+}
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Бутон за действие */
+.get-started-btn {
+    padding: 12px 30px; /* Намалени размери на бутона */
+    font-size: 16px; /* Намален шрифт */
+    background-color: #cd388d;
+    color: white;
+    border: none;
+    border-radius: 25px; /* По-малка закръгленост */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Лека сянка */
+    transform: scale(1);
+    animation: fadeInButton 1.7s ease-out;
+}
+
+    /* Бутон при задържане */
+    .get-started-btn:hover {
+        background-color: #f990cc;
+        transform: scale(1.05);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2); /* Малко по-силна сянка при ховър */
+    }
+
+/* Анимация за вход на бутона */
+@keyframes fadeInButton {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Плавно скролиране при натискане на бутона */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Анимация за плавно изчезване */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}

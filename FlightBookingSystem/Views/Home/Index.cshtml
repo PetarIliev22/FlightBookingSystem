@@ -1,0 +1,143 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BulgarianAir</title>
+    <link rel="stylesheet" href="~/css/homepage.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery.counterup2@1.0.0/jquery.counterup.min.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+<body>
+    <!-- Главна секция с фоново изображение -->
+    <div class="hero">
+        <p>Experience seamless travel with BulgarianAir. Book your flights and make your reservation today!</p>
+        <a href="@Url.Action("Index", "Flights")">Book Now</a>
+    </div>
+
+    <div class="info-section">
+        <h2>Why Choose Us?</h2>
+        <p>
+            We provide unbeatable value with the best flight deals, premium comfort,
+            and exceptional customer service. Choose BulgarianAir for a seamless journey,
+            whether you’re flying for business or leisure. Experience effortless booking,
+            friendly support, and a smooth in-flight experience — your next adventure begins here!
+        </p>
+
+        <!-- Карти с услуги -->
+        <div class="feature-cards">
+            <div class="feature-card">
+                <img src="https://scontent.fsof11-1.fna.fbcdn.net/v/t39.30808-6/255937720_4475779795832738_671676556625136102_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=vFwXNxaocDUQ7kNvgHkXlof&_nc_zt=23&_nc_ht=scontent.fsof11-1.fna&_nc_gid=AP_2lbZTyh-702xjWkkI05j&oh=00_AYDDFthH_AWiskKC-0Ds5a3nMlUKR4w6MQiQDAh3XnyKcg&oe=6750238F" alt="Affordable Prices">
+                <h3>Affordable Prices</h3>
+                <p>We offer the best prices for flights to all destinations. Save more and travel often with BulgarianAir.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="https://thealviator.com/wp-content/uploads/2024/01/IMG_9689-1-1024x768.jpeg" alt="Comfortable Flights">
+                <h3>Comfortable Flights</h3>
+                <p>Our flights are designed to provide comfort and convenience, ensuring a pleasant experience throughout your journey.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="https://rmkcdn.successfactors.com/ad7bf3df/ba418827-3b31-429e-9f7b-5.jpg" alt="Customer Support">
+                <h3>Customer Support</h3>
+                <p>We provide 24/7 customer support to assist with all your travel needs. We're here to help, no matter the time!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="statistics-container">
+        <div class="stat-item">
+            <div class="stat-box colored">
+                <i class="fa fa-plane-departure"></i>
+                <span class="stat-counter" data-count="2147">0</span>
+                <p class="stat-label">Flights Departed</p>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-box">
+                <i class="fa fa-users"></i>
+                <span class="stat-counter" data-count="3275">0</span>
+                <p class="stat-label">Passengers Served</p>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-box">
+                <i class="fa fa-cogs"></i>
+                <span class="stat-counter" data-count="289">0</span>
+                <p class="stat-label">Flights Available</p>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-box">
+                <i class="fa fa-globe"></i>
+                <span class="stat-counter" data-count="1563">0</span>
+                <p class="stat-label">Destinations Served</p>
+            </div>
+        </div>
+        <script src="~/js/counter.js"></script>
+    </div>
+
+    <!-- Форма за контакт -->
+    <div class="form">
+        <h2 class="text-center mb-4">Contact Us</h2>
+        <p class="text-center mb-4">Have any questions? Feel free to reach out to us. We are here to assist you!</p>
+
+        <form action="https://formspree.io/f/mpzkvrra" method="post">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required />
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" style="resize: none;" id="message" name="message" rows="5" required></textarea>
+            </div>
+            
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="reset" class="btn btn-secondary ms-2" onclick="showDialog(event)">Clear</button>
+            </div>
+
+            <dialog id="confirmDialog">
+                <p>Наистина ли искате да изчистите формуляра?</p>
+                <button class="btn btn-primary" onclick="form.reset(); confirmDialog.close();">Yes, clear</button>
+                <button class="btn btn-primary" onclick="confirmDialog.close();">No, cancel</button>
+            </dialog>
+
+            <script>
+                function showDialog(event) {
+                    event.preventDefault();
+                    document.getElementById("confirmDialog").showModal();
+                }
+            </script>
+        </form>
+    </div>
+        <!-- Footer with Logo -->
+        <footer class="footer">
+            <div class="footer-container">
+                <img src="~/images/logo.png" alt="Logo" class="footer-logo">
+                <p class="footer-text">&copy; 2024 Flight Booking System | All Rights Reserved</p>
+            </div>
+        </footer>
+</body>
+</html>

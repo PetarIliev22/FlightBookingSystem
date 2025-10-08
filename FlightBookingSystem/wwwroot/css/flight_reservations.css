@@ -1,0 +1,71 @@
+﻿body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #f8f9fa, #e0eafc);
+    color: #2c3e50;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 300px 0;
+    background: url('https://www.traveldailynews.com/wp-content/uploads/2024/08/Wizz-Air-1.jpg') no-repeat center center/cover;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+input.form-control {
+    width: 20%;
+    height: 33px;
+    border: 2px solid #2d307e;
+    background-color: #fff;
+    color: #333;
+    transition: 0.4s;
+}
+
+    input.form-control:focus {
+        box-shadow: 0 0 15px #ffbfe6;
+        border-color: #ff6b6b;
+    }
+
+.flight-card {
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.flight-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.2);
+}
+
+.flight-card-header {
+    background-color: #2d307e;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.flight-card-body {
+    height: 30%;
+    padding: 20px;
+}
+
+.icon-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+}
+
+.flight-card-footer {
+    padding: 10px;
+    text-align: center;
+    background: #ffbfe6;
+}
+
+.mb-4 {
+    padding-top: 10px;
+    margin-bottom: 1.5rem !important;
+}

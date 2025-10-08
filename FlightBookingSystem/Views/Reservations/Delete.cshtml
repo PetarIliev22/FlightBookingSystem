@@ -1,0 +1,10 @@
+﻿@model FlightBookingSystem.Models.Reservation
+
+<h1>Delete Reservation</h1>
+
+<p>Are you sure you want to delete the reservation for flight <strong>@Model.Flight.FlightNumber</strong>?</p>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+</form>

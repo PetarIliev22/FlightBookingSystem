@@ -1,0 +1,37 @@
+﻿@model FlightBookingSystem.Models.Flight
+
+<h1>Delete Flight</h1>
+
+<p>Are you sure you want to delete the following flight?</p>
+
+<table class="table">
+    <tr>
+        <th>Flight Number</th>
+        <td>@Model.FlightNumber</td>
+    </tr>
+    <tr>
+        <th>From Location</th>
+        <td>@Model.FromLocation</td>
+    </tr>
+    <tr>
+        <th>To Location</th>
+        <td>@Model.ToLocation</td>
+    </tr>
+    <tr>
+        <th>Departure Date</th>
+        <td>@Model.DepartureDate.ToString("yyyy-MM-dd HH:mm")</td>
+    </tr>
+    <tr>
+        <th>Arrival Date</th>
+        <td>@Model.ArrivalDate.ToString("yyyy-MM-dd HH:mm")</td>
+    </tr>
+    <tr>
+        <th>Price</th>
+        <td>@Model.Price.ToString("C2")</td>
+    </tr>
+</table>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+</form>

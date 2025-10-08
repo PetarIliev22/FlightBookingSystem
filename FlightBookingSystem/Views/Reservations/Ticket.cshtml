@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boarding Pass</title>
+    <link rel="stylesheet" href="~/css/ticket.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+</head>
+<body>
+
+    <div class="ticket" id="ticket">
+        <div class="content">
+            <div class="header">
+                <!-- Заменете URL-то с валидно CORS-съвместимо изображение -->
+                <img src="~/images/ticket.png" height="80" />
+                <span class="boarding">Boarding Pass</span>
+            </div>
+
+            <div class="flight-info">
+                <span class="from-location">@Model.Flight?.FromLocation</span>
+                <span class="plane-icon">✈</span>
+                <span class="to-location">@Model.Flight?.ToLocation</span>
+            </div>
+
+            <div class="ticket-details">
+                <div class="ticket-item">
+                    <span>Passenger Name:</span>
+                    <p>@Model.PassengerName</p>
+                </div>
+                <div class="ticket-item">
+                    <span>Flight Number:</span>
+                    <p>@Model.Flight?.FlightNumber</p>
+                </div>
+                <div class="ticket-item">
+                    <span>Email:</span>
+                    <p>@Model.Email</p>
+                </div>
+                <div class="ticket-item">
+                    <span>Phone:</span>
+                    <p>@Model.PhoneNumber</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="barcode-container">
+            <svg id="barcode"></svg>
+        </div>
+    </div>
+
+    <button id="downloadBtn">Download as PDF</button>
+
+    <script>
+        // Генерираме случайния код с 10 символа за баркода
+        const randomCode = generateRandomCode(10);
+        JsBarcode("#barcode", randomCode, {
+            format: "CODE128",
+            displayValue: true,
+            width: 2,
+            height: 40
+        });
+
+        function generateRandomCode(length) {
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+            return result;
+        }
+
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            const element = document.getElementById('ticket'); // Избиране на билета за конвертиране в PDF
+
+            const opt = {
+                margin: 0.5,  // Увеличаваме маржа, ако е твърде близо до ръбовете
+                filename: 'flight_ticket.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    dpi: 192,  // Увеличаваме DPI за по-добро качество
+                    scale: 2,   // Увеличаваме мащаба за по-добро качество
+                    useCORS: true, // Разрешаваме CORS за външни ресурси
+                    allowTaint: false // Ограничаваме 'taint' за изображенията
+                },
+                jsPDF: {
+                    unit: 'in',                // Използваме инчове
+                    format: [14, 4],              // Формат на документа A4
+                    orientation: 'landscape'    // Хоризонтална ориентация
+                }
+            };
+
+            // Генерираме PDF
+            html2pdf().from(element).set(opt).save();
+        });
+    </script>
+
+</body>
+</html>

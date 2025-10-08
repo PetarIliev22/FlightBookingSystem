@@ -1,0 +1,56 @@
+﻿@model FlightBookingSystem.Models.Flight
+
+@{
+    ViewData["Title"] = "Flight Details";
+}
+
+<h1>Flight Details</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h4>Flight Information</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.FlightNumber)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.FlightNumber)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.FromLocation)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.FromLocation)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.ToLocation)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.ToLocation)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.DepartureDate)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.DepartureDate, "{0:yyyy-MM-dd HH:mm}")
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Price)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Price, "{0:C2}")
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-primary">Back to List</a>
+</div>

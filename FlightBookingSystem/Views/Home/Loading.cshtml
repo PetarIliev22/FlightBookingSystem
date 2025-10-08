@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Page</title>
+    <link rel="stylesheet" href="~/css/loading.css" />
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo">
+            <img src="https://download.logo.wine/logo/Wizz_Air/Wizz_Air-Logo.wine.png" alt="Logo" />
+        </div>
+        <div class="heading">
+            <h1>Welcome to Wizz Air</h1>
+        </div>
+        <button class="get-started-btn" onclick="fadeOutPage()">Get Started</button>
+    </div>
+
+    <script>
+        function fadeOutPage() {
+            // Apply fade-out animation to the body and container
+            document.body.style.animation = "fadeOut 1s ease-out forwards";
+            document.querySelector('.container').style.animation = "fadeOut 1s ease-out forwards";
+
+            // Optionally, redirect after animation ends
+            setTimeout(function() {
+                window.location.href = '/Home/Index'; // Redirect to another page
+            }, 1000); // Timeout matches the fade-out duration
+        }
+    </script>
+
+</body>
+</html>
